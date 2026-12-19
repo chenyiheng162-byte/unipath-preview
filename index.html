@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-mode="standalone">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f8f7">
+  <script id="theme-init">(() => {
+    let choice="system";
+    try { choice=localStorage.getItem("unipath-theme-v1") || choice; } catch {}
+    const root=document.documentElement;
+    root.dataset.themeChoice=["light","dark"].includes(choice)?choice:"system";
+    root.dataset.theme=root.dataset.themeChoice==="system" ?
+      (window.matchMedia?.("(prefers-color-scheme: dark)").matches?"dark":"light") : root.dataset.themeChoice;
+    if(root.dataset.theme==="dark")document.querySelector('meta[name="theme-color"]').content="#0d181b";
+  })();</script>
+  <style id="theme-start" media="screen">html[data-theme="dark"] {color-scheme:dark;background-color:#0d181b} html[data-theme="light"] {color-scheme:light;background-color:#f5f8f7}</style>
+  <meta name="description" content="Build a college shortlist, develop your essay, and organize your application plan.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UniPath | College application workspace">
+  <meta property="og:description" content="Explore colleges, get feedback on your essay, and track application deadlines in one workspace.">
+  <title>UniPath | College application workspace</title>
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="student.css">
+  <link rel="stylesheet" href="ai.css">
+  <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="polish.css">
+  <link rel="stylesheet" href="progress.css">
+  <link rel="stylesheet" href="design.css">
+  <script src="ui-messages.js" defer></script>
+  <script src="selects.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="theme.js" defer></script>
+  <script src="directory-load.js" defer></script>
+  <script src="extended-catalog.js" defer></script>
+  <script src="international-catalog.js" defer></script>
+  <script src="international-pathways.js" defer></script>
+  <script src="programs.js" defer></script>
+  <script src="us-evidence.js" defer></script>
+  <script src="university-directory.js" defer></script>
+  <script src="directory-evidence.js" defer></script>
+  <script src="directory.js" defer></script>
+  <script src="world-places.js" defer></script>
+  <script src="world-schools.js" defer></script>
+  <script src="world-catalog.js" defer></script>
+  <script src="course-notes.js" defer></script>
+  <script src="source-status.js" defer></script>
+  <script src="subjects.js" defer></script>
+  <script src="degree-directories.js" defer></script>
+  <script src="directory-programs.js" defer></script>
+  <script src="icons.js" defer></script>
+  <script src="subject-art.js" defer></script>
+  <script src="evidence.js" defer></script>
+  <script src="admissions.js" defer></script>
+  <script src="school-resources.js" defer></script>
+  <script src="application-guide.js" defer></script>
+  <script src="school-plans.js" defer></script>
+  <script src="school-comparison.js" defer></script>
+  <script src="essay.js" defer></script>
+  <script src="search-intent.js" defer></script>
+  <script src="qwen.js" defer></script>
+  <script src="workspace.js" defer></script>
+  <script src="personal-schools.js" defer></script>
+  <script src="planner.js" defer></script>
+  <script src="writing.js" defer></script>
+  <script src="majors.js" defer></script>
+  <script src="finder.js" defer></script>
+  <script src="school-details.js" defer></script>
+  <script src="profile-core.js" defer></script>
+  <script src="record-files.js" defer></script>
+  <script src="record-import.js" defer></script>
+  <script src="profile.js" defer></script>
+  <script src="overview.js" defer></script>
+  <script src="assistant.js" defer></script>
+  <script src="assistant-bridge.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#page-content" data-i18n-text="Skip to content">Skip to content</a>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Workspace sidebar" data-i18n-label="Workspace sidebar">
+      <a class="brand" href="#overview" aria-label="UniPath overview" data-i18n-label="UniPath overview">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span>UniPath</span>
+      </a>
+      <nav class="navigation" aria-label="Main navigation" data-i18n-label="Main navigation">
+        <a href="#overview" data-nav="overview" aria-label="Home, overview"><span class="nav-icon icon-home" aria-hidden="true"></span><span aria-hidden="true"><span class="nav-label-wide">Overview</span><span class="nav-label-compact">Home</span></span></a>
+        <a href="#schools" data-nav="schools" aria-label="Find schools"><span class="nav-icon icon-search" aria-hidden="true"></span><span aria-hidden="true"><span class="nav-label-wide">Find </span>schools</span></a>
+        <a href="#majors" data-nav="majors" aria-label="Explore majors"><span class="nav-icon icon-major" aria-hidden="true"></span><span aria-hidden="true"><span class="nav-label-wide">Explore </span>majors</span></a>
+        <a href="#essay" data-nav="essay" aria-label="Essay coach"><span class="nav-icon icon-pencil" aria-hidden="true"></span><span aria-hidden="true">Essay<span class="nav-label-wide"> coach</span></span></a>
+        <a href="#plan" data-nav="plan" aria-label="Application plan"><span class="nav-icon icon-list" aria-hidden="true"></span><span aria-hidden="true"><span class="nav-label-wide">Application </span>plan</span></a>
+      </nav>
+      <div id="assistant-slot" hidden></div>
+      <div class="sidebar-footer">
+        <a id="school-edition-link" class="school-edition-link" href="school.html" hidden>School edition</a>
+        <span>Cosmo Hack 2027</span>
+      </div>
+    </aside>
+    <div class="workspace-body">
+      <header class="topbar">
+        <span class="topbar-label" id="topbar-page">Overview</span>
+        <div class="topbar-actions">
+          <span class="model-indicator" id="model-indicator" role="status" data-state="idle"><span aria-hidden="true"></span><span>Data stays in this browser</span></span>
+          <div class="language-switcher">
+            <span class="screen-reader-only" data-select-label data-i18n-text="Language">Language</span>
+            <select id="workspace-language" data-site-select aria-label="Language" data-i18n-label="Language">
+              <option value="en" lang="en">English</option>
+              <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+              <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+            </select>
+          </div>
+          <button class="profile-button" type="button" data-action="profile" aria-haspopup="dialog">
+            <svg class="up-settings-icon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h6m4 0h8"/>
+              <circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="18" r="2"/>
+            </svg>
+            <span data-i18n-text="Workspace settings">Workspace settings</span>
+          </button>
+        </div>
+      </header>
+      <main id="page-content" class="page-content" tabindex="-1">
+        <div class="launch-shell" aria-hidden="true"><i></i><i></i><div class="loading-tiles"><i></i><i></i><i></i></div></div>
+        <noscript>Enable JavaScript to use your UniPath workspace.</noscript>
+      </main>
+    </div>
+  </div>
+  <dialog id="student-dialog" class="pf-dialog" aria-labelledby="pf-title"></dialog>
+  <dialog class="dialog" id="workspace-dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="workspace-toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
