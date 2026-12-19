@@ -208,8 +208,9 @@
           </div>
           <div class="dash-focus-action">${focus.action}</div>
         </section>
+        ${s.saved.length < 2 ? recommendedPanel() : ""}
         <div class="dash-main">${progress(s,summary,dates)}${academic(p,summary.applications.length)}</div>
-        ${recommendedPanel()}
+        ${s.saved.length >= 2 ? recommendedPanel() : ""}
         ${dates.length || first ? `<div class="dash-main dash-lower">
           <section class="card dash-panel dash-deadlines" id="overview-deadlines" aria-labelledby="overview-deadlines-title">
             ${title("calendar-days",t("Deadlines"),btn("open-calendar",L("Calendar","查看日历","查看日曆")),"overview-deadlines-title")}

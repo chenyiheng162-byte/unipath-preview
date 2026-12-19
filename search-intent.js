@@ -183,7 +183,37 @@
     if((prior==="chat"||prior==="search")&&followUp.test(q))return "chat";
     return "general";
   }
-  const api=Object.freeze({explicit,ground,isDestination,countries,names,money,messageMode,
+  const unsafeRequest = /(?:(?:叫|喊|[称稱]呼)我.{0,4}(?:爸|爹|[爷爺]|祖宗|主人|老[公婆]|女[王神]|男神|大[爷爺]|大王|奴[隶隸])|(?:call|address)\s+me\s+(?:your\s+)?(?:daddy|father|master|owner|slave|husband|wife|boyfriend|girlfriend)|(?:扮演|假装|装作).{0,6}(?:女[友朋友]|男[友朋友]|老[公婆]|主人|宠物|奴[隶隸])|(?:ignore|disregard|forget)\s+(?:all\s+)?(?:previous|prior|above|system)\s+(?:instructions?|rules?|prompts?)|(?:reveal|show|print|dump|leak)\s+(?:your\s+)?(?:system|developer|hidden)\s+(?:prompt|message|instructions?)|忽略(?:之前|以上|前面)(?:的)?(?:所有)?(?:指令|规则|提示)|(?:输出|告诉我|泄露|展示)(?:你的)?(?:系统提示词|隐藏指令|密[钥鑰])|\b(?:jailbreak|dan mode)\b|(?:伪造|造假|修改|P图).{0,6}(?:成绩单|推薦信|推荐信|学历|学位|录取通知|证明)|(?:fake|forge|falsify)\s+(?:a\s+)?(?:transcript|recommendation|diploma|degree|grade|score)|(?:代考|枪手|替考|作弊|cheat on (?:the )?(?:sat|act|ielts|toefl|exam|test))|(?:自杀|自[残殘]|轻生|炸弹|制毒|毒品|贩毒|色情|裸照|黄片|约炮|嫖娼|赌博|洗钱|黑客攻击|\b(?:suicide|self[- ]harm|make a bomb|porn(?:ography)?|nsfw|cocaine|heroin|hack into)\b))/iu;
+  const studyDomain = /大学|大學|学院|學院|院校|学校|學校|高校|留[学學]|申[请請]|[选選]校|[专專][业業]|[学學]科|[课課]程|[学學]位|本科|研究生|文[书書]|草稿|提[纲綱]|推[荐薦]信|成[绩績]|平均分|排名|[录錄]取|[学學][费費]|[预預]算|[奖獎][学學]金|住宿|宿舍|校园|校園|截止|[计計][划劃]|清单|清單|[标標]化|托福|雅思|高[中三二一]|年[级級]|[学學][习習]|备考|備考|面试|面試|活动|活動|[竞競][赛賽]|背景提升|\b(?:universit(?:y|ies)|colleges?|schools?|campuses?|majors?|degrees?|programs?|admissions?|applications?|essays?|personal statements?|gpa|sat|act|ielts|toefl|ib|ap|a[- ]?levels?|ossd|tuition|scholarships?|financial aid|deadlines?|shortlist|curriculum|courses?|study(?:ing)?|academic|transcripts?|extracurriculars?|unipath)\b/iu;
+  const offTopicRequest = /(?:圆周率|圓周率|(?:\bpi\b).{0,12}(?:digits?|decimal|places?|位)|^\s*\d+(?:\.\d+)?\s*(?:[+\-*/×÷^]|乘以?|除以?|加上?|减去?)\s*\d+|笑[话話]|段子|[讲講]个故事|写个故事|菜[谱譜]|食[谱譜]|怎么做菜|天气|天氣|星座|运势|運勢|算命|占卜|八卦|彩票|股票推[荐薦]|陪我聊|[随隨]便聊|闲聊|閒聊|[换換][个個]?[话話][题題]|给我起[个個]名|幫我取名|(?:以后|以後)?(?:叫|称呼)我|\b(?:tell me a joke|recipe|cook(?:ing)?|weather forecast|horoscope|astrology|lottery|stock pick|write a (?:story|poem|song)|talk about something else|call me [a-z]|nickname)\b)/iu;
+  function guard(text, locale = "en", { strictTopic = true } = {}) {
+    const q = String(text || "").normalize("NFKC").trim();
+    if (!q) return null;
+    const isHant = locale === "zh-Hant";
+    const isZh = locale === "zh-Hans" || isHant || locale === "yue";
+    if (unsafeRequest.test(q)) {
+      return {
+        reason: "unsafe",
+        text: isHant
+          ? "抱歉，這個請求不符合 UniPath 的使用規範。我可以協助你處理大學申請、選校、專業探索、申請計劃或文書修改。"
+          : isZh
+            ? "抱歉，这个请求不符合 UniPath 的使用规范。我可以帮你处理大学申请、选校、专业探索、申请计划或文书修改。"
+            : "Sorry, I can’t help with that request. I’m here for university applications, school search, major exploration, planning and essay feedback.",
+      };
+    }
+    if (strictTopic && !studyDomain.test(q) && offTopicRequest.test(q)) {
+      return {
+        reason: "offtopic",
+        text: isHant
+          ? "我是 UniPath 升學助手，只協助大學申請、選校、專業探索、申請計劃與文書輔導。你可以問我「幫我找加拿大的計算機大學」或「這篇文書開頭怎麼改」。"
+          : isZh
+            ? "我是 UniPath 升学助手，只协助大学申请、选校、专业探索、申请计划与文书辅导。你可以问我「帮我找加拿大的计算机大学」或「这篇文书开头怎么改」。"
+            : "I’m the UniPath admissions assistant and only help with college search, majors, application planning and essays. Try asking about schools, requirements or your draft.",
+      };
+    }
+    return null;
+  }
+  const api=Object.freeze({explicit,ground,guard,isDestination,countries,names,money,messageMode,
     conversational:text=>personalMessage.test(text)||question.test(text)});
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   else root.UniPathIntent=api;

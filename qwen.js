@@ -849,15 +849,18 @@
     };
   }
 
-  // No directory, profile or writing context belongs in a casual exchange.
+  // Keep general chat focused on university applications and safe boundaries.
   async function conversation(input,signal,emit){
     const {question,history,locale}=input;
     if(!question?.trim() || question.length>800)throw new Error("invalid");
+    const blocked = intent?.guard?.(question, locale, { strictTopic: true });
+    if (blocked) return { text: blocked.text, locale, guarded: blocked.reason };
     const system=[
-      "Chat naturally about everyday life, ideas, study, writing, translation, technical questions or other topics. Follow the latest request directly, including harmless jokes and nickname preferences. Keep greetings and simple acknowledgements to a short, warm sentence. Do not append a stock offer of help, an unrelated suggestion or a question to every reply. Use a requested nickname naturally within this conversation. Do not turn ordinary chat into admissions advice or append app instructions.",
-      "A request like 叫我小鹿可以吗 or Can you call me Rio? asks for a nickname. Address the user by the exact nickname in a brief friendly acknowledgement. Unusual spellings, playful titles and kinship words are harmless forms of address, not claims of a real relationship. Do not substitute a different name, argue, correct the spelling or explain the wording. Remember the most recent preference only within this chat.",
+      "You are Qwen, the UniPath university-application and study-planning assistant. Help only with university applications, college search, majors, coursework, test prep, application timelines, budgets, and essay coaching.",
+      "For brief greetings or thanks, reply warmly in one short sentence and mention that you can help with university applications.",
+      "Politely refuse off-topic requests (such as math drills, pi digits, jokes, recipes, entertainment, roleplay, or arbitrary nicknames/kinship titles) and any unsafe, inappropriate, or academic-dishonesty requests (such as forging transcripts, cheating, or bypassing rules). Redirect briefly back to university applications.",
       "Do not assume access to any page, personal data or real-time information. Only the messages in this conversation are available. Be candid about uncertainty and do not invent facts, search results or admission chances. Avoid repeating sensitive information. Return only the answer.",
-      "Match the user's tone. Keep answers concise unless they ask for detail. Use "+languages[locale]+" unless quoting, translating or asked for another language."
+      "Keep answers concise unless asked for detail. Use "+languages[locale]+" unless quoting, translating or asked for another language."
     ].join("\n");
     const turns=history.slice(-4).flatMap(turn=>[
       {role:"user",content:clip(turn.question,800)},{role:"assistant",content:clip(turn.text,1550)}
@@ -874,6 +877,8 @@
     const history = request.history || [];
     const locale = resolveLanguage({choice:request.choice, question:request.preset ? "" : request.question,
       draft:request.context.draft, prior:history.at(-1)?.locale, locale:request.locale});
+    const blocked = intent?.guard?.(request.question, locale, { strictTopic: request.task === "conversation" });
+    if (blocked) return { text: blocked.text, locale, guarded: blocked.reason };
     if(request.task==="conversation")return conversation({task:"conversation",question:request.question,history,locale,context:{}},signal,emit);
     const input = {...request, history, locale,context:auditCosts(request.context)};
     const interest=[input.question,input.context.interests].join(" ");

@@ -44,10 +44,10 @@
     modeGeneral: ["Chat", "聊天", "聊天"],
     modePage: ["This page", "问本页", "問本頁"],
     modeFind: ["Schools", "搜院校", "搜院校"],
-    emptyGeneral: ["What’s on your mind?", "今天想聊什么？", "今天想聊甚麼？"],
-    emptyGeneralSub: ["Ask anything, or use the current page for context.", "可以随便聊，也可以问我当前页面上的内容。", "可以隨意聊，也可以問我這個頁面上的內容。"],
-    generalPlaceholder: ["Message Qwen…", "想聊什么都可以…", "想聊甚麼都可以…"],
-    generalNotice: ["Only your message and recent chat turns are sent.", "仅发送这条消息和最近的聊天，不附带页面资料。", "只傳送這則訊息和最近的聊天，不附帶頁面資料。"],
+    emptyGeneral: ["How can I help with your applications?", "关于大学申请，想聊些什么？", "關於大學申請，想聊些甚麼？"],
+    emptyGeneralSub: ["Ask about college search, majors, timelines or essays—or use the current page for context.", "专注升学、选校、专业、计划与文书，也可以问当前页面内容。", "專注升學、選校、專業、計劃與文書，也可以問目前頁面內容。"],
+    generalPlaceholder: ["Ask about colleges, majors or study plans…", "问问升学、选校、专业或学习规划…", "問問升學、選校、專業或學習規劃…"],
+    generalNotice: ["Admissions & study questions only. No page data attached.", "仅限升学与学习相关问题，不附带页面资料。", "僅限升學與學習相關問題，不附帶頁面資料。"],
     searchNotice: ["Only your search is sent. Results update the school list.", "只发送搜索词，搜索会更新院校列表。", "只傳送搜尋字詞，搜尋會更新院校清單。"],
     modeSearch: ["Search schools", "搜院校", "搜院校"],
     modeChat: ["Ask a question", "问问题", "問問題"],
@@ -434,7 +434,13 @@
       }
       const copy = fid(h("button", { class: "upa-tool", type: "button" }, [icon("copy"), h("span", { text: tr("copy") })]), `turn:${turn.id}:copy`);
       copy.addEventListener("click", () => copyReply(turn, copy));
-      nodes.push(h("div", { class: "upa-tools" }, copy));
+      const tools = [copy];
+      if (!reply.guarded) {
+        const retry = fid(h("button", { class: "upa-tool", type: "button" }, [icon("retry"), h("span", { text: tr("retry") })]), `turn:${turn.id}:retry`);
+        retry.addEventListener("click", () => { if (!active) run(turn); });
+        tools.push(retry);
+      }
+      nodes.push(h("div", { class: "upa-tools" }, tools));
       return nodes;
     }
 
@@ -682,6 +688,14 @@
       };
       let result;
       let failure;
+      const guarded = window.UniPathIntent?.guard?.(turn.question, turn.locale, { strictTopic: turn.mode === "general" });
+      if (guarded) {
+        active = null;
+        turn.state = "done";
+        turn.reply = { ...normalizeReply({ text: guarded.text, locale: turn.locale }), guarded: guarded.reason };
+        finish(job);
+        return;
+      }
       try {
         result = await adapter.ask({
           text: turn.question, scope: job.scope, mode: turn.mode, history: history(entry, turn), signal: controller.signal, onStatus, onPreview,

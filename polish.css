@@ -96,6 +96,10 @@
     position:absolute; width:1px; height:1px; overflow:hidden; padding:0; margin:0; clip-path:inset(50%);
   }
 }
+@media(max-width:1360px) {
+  html[data-upa-layout="dock"] .topbar .model-indicator { max-inline-size:9.5rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  html[data-upa-layout="dock"] .topbar-actions { gap:6px; }
+}
 
 /* Draft tools use the same textarea and native selection in both views. */
 .draft-actions { gap:6px; }

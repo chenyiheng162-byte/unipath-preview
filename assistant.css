@@ -263,6 +263,7 @@ html[data-upa-layout="sheet"] body { overflow: hidden; overscroll-behavior: none
 .upa-log {
   min-height: 0;
   flex: 1 1 auto;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   overflow-anchor: none;
@@ -308,17 +309,20 @@ html[data-upa-layout="sheet"] body { overflow: hidden; overscroll-behavior: none
   font-size: .875rem;
 }
 
-.upa-turn { display: grid; gap: 10px; margin-bottom: 22px; }
+.upa-turn { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 10px; margin-bottom: 22px; }
 .upa-turn:last-child { margin-bottom: 4px; }
 
 .upa-user {
   justify-self: end;
+  min-width: 0;
   max-width: 88%;
   padding: 9px 13px;
   border-radius: 16px 16px 5px 16px;
   background: var(--upa-selected);
   color: var(--upa-ink);
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .upa-user-mode {
   display: flex;
@@ -332,11 +336,11 @@ html[data-upa-layout="sheet"] body { overflow: hidden; overscroll-behavior: none
 }
 .upa-user-mode .upa-icon { width: 13px; height: 13px; }
 
-.upa-reply { display: grid; min-width: 0; gap: 10px; }
-.upa-preview { margin: 0; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.65; }
+.upa-reply { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 10px; }
+.upa-preview { margin: 0; white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; line-height: 1.65; }
 .upa-preview:empty { display: none; }
-.upa-reply-body { display: grid; gap: 8px; }
-.upa-reply-body p, .upa-reply-body ul, .upa-reply-body ol { margin: 0; }
+.upa-reply-body { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 8px; overflow-wrap: anywhere; word-break: break-word; }
+.upa-reply-body p, .upa-reply-body ul, .upa-reply-body ol, .upa-reply-body li { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .upa-reply-body ul, .upa-reply-body ol { display: grid; gap: 3px; padding-inline-start: 1.25em; }
 .upa-reply-body li::marker { color: var(--upa-action); }
 .upa-reply-body strong { font-weight: 660; }
@@ -347,10 +351,12 @@ html[data-upa-layout="sheet"] body { overflow: hidden; overscroll-behavior: none
   background: var(--upa-tint);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: .86em;
+  overflow-wrap: anywhere;
 }
 
 .upa-quote {
   margin: 0;
+  min-width: 0;
   padding: 6px 12px;
   border-inline-start: 3px solid var(--upa-accent);
   border-radius: 0 8px 8px 0;
@@ -358,16 +364,19 @@ html[data-upa-layout="sheet"] body { overflow: hidden; overscroll-behavior: none
   color: var(--upa-muted);
   font-size: .875rem;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .upa-cards { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .upa-card {
   display: grid;
+  min-width: 0;
   gap: 3px;
   padding: 11px 12px;
   border: 1px solid var(--upa-divider);
   border-radius: 12px;
   background: var(--upa-surface);
+  overflow-wrap: anywhere;
 }
 .upa-card-title { margin: 0; font-size: .9375rem; font-weight: 650; line-height: 1.35; }
 .upa-card-meta { margin: 0; color: var(--upa-muted); font-size: .8125rem; line-height: 1.4; }
